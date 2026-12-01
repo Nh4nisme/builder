@@ -18,6 +18,8 @@ import AdminCustomersPage from './pages/AdminCustomersPage'
 import AdminCustomerDetailPage from './pages/AdminCustomerDetailPage'
 import AdminRequestsPage from './pages/AdminRequestsPage'
 import AdminRequestDetailPage from './pages/AdminRequestDetailPage'
+import AdminShowroomPage from './pages/AdminShowroomPage'
+import AdminShowroomDetailPage from './pages/AdminShowroomDetailPage'
 
 function App() {
     const location = useLocation()
@@ -33,6 +35,14 @@ function App() {
 
     if (location.pathname === '/admin/requests') {
         return <AdminRequestsPage />
+    }
+
+    if (location.pathname === '/admin/showrooms') {
+        return <AdminShowroomPage />
+    }
+
+    if (location.pathname.startsWith('/admin/showrooms/')) {
+        return <Routes><Route path="/admin/showrooms/:code" element={<AdminShowroomDetailPage />} /></Routes>
     }
 
     if (location.pathname === '/login' || location.pathname === '/register') {
