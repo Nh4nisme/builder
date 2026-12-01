@@ -16,10 +16,15 @@ import RegisterPage from './pages/RegisterPage'
 import AdminModelsPage from './pages/AdminModelsPage'
 import AdminCustomersPage from './pages/AdminCustomersPage'
 import AdminRequestsPage from './pages/AdminRequestsPage'
+import AdminRequestDetailPage from './pages/AdminRequestDetailPage'
 
 function App() {
     const location = useLocation()
     const isConfigurator = location.pathname.startsWith('/configurator')
+
+    if (location.pathname === '/admin/requests/LH-1124') {
+        return <AdminRequestDetailPage />
+    }
 
     if (location.pathname === '/admin/requests') {
         return <AdminRequestsPage />

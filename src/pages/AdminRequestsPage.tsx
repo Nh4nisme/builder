@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { AlertTriangle, CheckCircle2, ChevronLeft, ChevronRight, Search, X } from 'lucide-react'
 
 type RequestStatus = 'Chờ xác nhận' | 'Chưa phân công' | 'Đã xác nhận'
@@ -81,6 +82,7 @@ function RequestDialog({ request, onClose, onAssign }: { request: RequestItem; o
 }
 
 export default function AdminRequestsPage() {
+  const navigate = useNavigate()
   const [requests, setRequests] = useState(initialRequests)
   const [query, setQuery] = useState('')
   const [tab, setTab] = useState<Tab>('all')
@@ -97,7 +99,7 @@ export default function AdminRequestsPage() {
       <PageHeader />
       <div className="mt-[58px]"><Toolbar query={query} onQueryChange={setQuery} showroom={showroom} onShowroomChange={setShowroom} /></div>
       <div className="mt-10"><RequestTabs active={tab} onChange={setTab} counts={counts} /></div>
-      <div className="mt-10"><RequestTable requests={filtered} onSelect={setSelected} /></div>
+      <div className="mt-10"><RequestTable requests={filtered} onSelect={(request) => request.id === 'LH-1124' ? navigate('/admin/requests/LH-1124') : setSelected(request)} /></div>
       <div className="mt-9 flex flex-wrap items-end justify-between gap-4">
         <p data-node-id="445:6538" className="text-sm text-lambo-hover">Hiển thị {filtered.length ? 1 : 0}–{filtered.length} / {filtered.length} yêu cầu &amp; lịch hẹn</p>
         <nav data-node-id="445:6537" aria-label="Phân trang" className="flex items-center gap-1.5"><button type="button" disabled aria-label="Trang trước" className="p-2 text-lambo-primary disabled:opacity-50"><ChevronLeft size={18} /></button><span aria-current="page" className="flex h-12 w-12 items-center justify-center bg-lambo-primary text-sm text-lambo-bold-black">1</span><button type="button" disabled aria-label="Trang sau" className="p-2 text-lambo-primary disabled:opacity-50"><ChevronRight size={18} /></button></nav>
