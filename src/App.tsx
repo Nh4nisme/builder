@@ -15,12 +15,17 @@ import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import AdminModelsPage from './pages/AdminModelsPage'
 import AdminCustomersPage from './pages/AdminCustomersPage'
+import AdminCustomerDetailPage from './pages/AdminCustomerDetailPage'
 import AdminRequestsPage from './pages/AdminRequestsPage'
 import AdminRequestDetailPage from './pages/AdminRequestDetailPage'
 
 function App() {
     const location = useLocation()
     const isConfigurator = location.pathname.startsWith('/configurator')
+
+    if (location.pathname.startsWith('/admin/customers/')) {
+        return <Routes><Route path="/admin/customers/:code" element={<AdminCustomerDetailPage />} /></Routes>
+    }
 
     if (location.pathname === '/admin/requests/LH-1124') {
         return <AdminRequestDetailPage />

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { CUSTOMERS, PAGE_SIZE, type Customer } from '../features/admin-customers/data'
 import { CustomerPageHeader } from '../features/admin-customers/components/CustomerPageHeader'
 import { CustomerToolbar } from '../features/admin-customers/components/CustomerToolbar'
@@ -7,6 +8,7 @@ import { CustomerTable } from '../features/admin-customers/components/CustomerTa
 import { CustomerPagination } from '../features/admin-customers/components/CustomerPagination'
 
 export default function AdminCustomersPage() {
+  const navigate = useNavigate()
   const [customers, setCustomers] = useState<Customer[]>(CUSTOMERS)
   const [query, setQuery] = useState('')
   const [tab, setTab] = useState<CustomerTabKey>('customer')
@@ -48,7 +50,7 @@ export default function AdminCustomersPage() {
           onChange={setTab}
           counts={{ customer: customers.length, dealer: 12 }}
         />
-        <CustomerTable customers={pageItems} onDetail={() => undefined} onDelete={handleDelete} />
+        <CustomerTable customers={pageItems} onDetail={(customer) => navigate(`/admin/customers/${customer.code}`)} onDelete={handleDelete} />
         <CustomerPagination
           page={currentPage}
           pageCount={pageCount}
