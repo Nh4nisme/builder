@@ -20,10 +20,15 @@ import AdminRequestsPage from './pages/AdminRequestsPage'
 import AdminRequestDetailPage from './pages/AdminRequestDetailPage'
 import AdminShowroomPage from './pages/AdminShowroomPage'
 import AdminShowroomDetailPage from './pages/AdminShowroomDetailPage'
+import AdminStatisticsPage from './pages/AdminStatisticsPage'
 
 function App() {
     const location = useLocation()
     const isConfigurator = location.pathname.startsWith('/configurator')
+
+    if (location.pathname === '/admin/statistics') {
+        return <AdminStatisticsPage />
+    }
 
     if (location.pathname.startsWith('/admin/customers/')) {
         return <Routes><Route path="/admin/customers/:code" element={<AdminCustomerDetailPage />} /></Routes>
